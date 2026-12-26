@@ -158,7 +158,7 @@ function pdfInfPies(S) {
   for (let i = 1; i <= total; i++) {
     S.doc.setPage(i);
     pdfMotorRelleno(S.ctx, PDFM_COLOR_LINEA, PDFI_MARGEN, 202, PDFI_UTIL, 0.25);
-    pdfMotorLinea(S.ctx, 'Documento generado por Cuentas', PDFI_MARGEN, 203, 7, 4, 'i400', PDFI_COLOR_GRIS);
+    pdfMotorLinea(S.ctx, 'Documento generado por Moviendo Papeles', PDFI_MARGEN, 203, 7, 4, 'i400', PDFI_COLOR_GRIS);
     pdfMotorLinea(S.ctx, 'Hoja ' + i + ' de ' + total, PDFI_ANCHO - PDFI_MARGEN, 203, 7, 4, 'i700', PDFI_COLOR_GRIS, 'right');
   }
 }
@@ -419,7 +419,7 @@ function pdfInfConstruir(tipo, anio, trimestre, rec) {
     subtitulo: anual ? 'Ejercicio ' + anio : trimestre + ' · ' + anio,
     y: 0
   };
-  doc.setProperties({ title: S.titulo + ' ' + (anual ? anio : trimestre + ' ' + anio), author: S.emisor.nombre, creator: 'Cuentas' });
+  doc.setProperties({ title: S.titulo + ' ' + (anual ? anio : trimestre + ' ' + anio), author: S.emisor.nombre, creator: 'Moviendo Papeles' });
 
   S.y = pdfInfCabeceraPrimera(S);
 
@@ -429,7 +429,7 @@ function pdfInfConstruir(tipo, anio, trimestre, rec) {
     pdfInfTablaFacturas(S, 'Facturas de compra', infComprasDelAnio(anio).map(infFilaCompra), 'No hay facturas de compra este año.');
     pdfInfTablaApuntes(S, 'Apuntes de contabilidad', infApuntesDelAnio(anio).map(infFilaApunte), 'No hay apuntes este año.');
     pdfInfImpuestosDelAnio(S, anio);
-    pdfInfNota(S, 'Documento generado por Cuentas como copia de seguridad del ejercicio ' + anio +
+    pdfInfNota(S, 'Documento generado por Moviendo Papeles como copia de seguridad del ejercicio ' + anio +
       '. Los gastos figuran en negativo. No incluye presupuestos ni el detalle de líneas de las facturas.');
   } else {
     pdfInfTablaFacturas(S, 'Facturas de venta', infVentasDelTrimestre(anio, trimestre).map(infFilaVenta), 'No hay facturas de venta en este trimestre.');

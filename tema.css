@@ -207,16 +207,17 @@
   /* Icono de la app + "Cuentas" arriba de la barra lateral. Se dibuja
      solo con CSS: no hace falta tocar mod-navegacion.js. */
   #nav-pc::before {
-    content: 'Cuentas';
+    content: 'Moviendo Papeles';
     display: block;
     flex: 0 0 auto;
-    padding: 2px 22px 18px 62px;
+    padding: 2px 10px 18px 60px;
+    white-space: nowrap;
     min-height: 30px;
     line-height: 30px;
     background: url('icon-192.png') 22px 2px / 30px 30px no-repeat;
     font-family: var(--fuente-titulos);
     font-weight: 800;
-    font-size: 21px;
+    font-size: 18px;
     color: #FFFFFF;
   }
 

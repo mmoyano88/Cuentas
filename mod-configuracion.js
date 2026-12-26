@@ -613,7 +613,7 @@ async function arcArchivar(panel, boton) {
       }
       await arcEsperar(700);   // un respiro entre descargas para que el navegador no las bloquee
     }
-    const nombres = sel.anios.map(function (a) { return '«Cuentas ' + a + ' anual.xlsx»'; }).join(', ');
+    const nombres = sel.anios.map(function (a) { return '«Moviendo Papeles ' + a + ' anual.xlsx»'; }).join(', ');
     const respuesta = await mostrarDialogoOpciones(
       'Comprueba tus Excel',
       'Se ' + (sel.anios.length === 1 ? 'ha descargado ' : 'han descargado ') + nombres + '. ' +

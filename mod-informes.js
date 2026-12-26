@@ -1136,7 +1136,7 @@ function infLibroExcel(tipo, anio, trimestre) {
         xlsHojaImpuestos(anio),
         xlsHoja347(anio)
       ],
-      nombre: 'Cuentas ' + anio + ' anual.xlsx'
+      nombre: 'Moviendo Papeles ' + anio + ' anual.xlsx'
     };
   }
   return {
@@ -1146,7 +1146,7 @@ function infLibroExcel(tipo, anio, trimestre) {
       xlsHojaFacturas('Recibidas', infComprasDelTrimestre(anio, trimestre), false),
       xlsHojaApuntes('Apuntes de empresa', infApuntesEmpresaDelTrimestre(anio, trimestre))
     ],
-    nombre: 'Cuentas ' + anio + ' ' + trimestre + '.xlsx'
+    nombre: 'Moviendo Papeles ' + anio + ' ' + trimestre + '.xlsx'
   };
 }
 

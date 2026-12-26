@@ -468,7 +468,7 @@ function pdfMotorConstruir(registro, contacto, tipo, rec) {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
   const ctx = pdfMotorCtx(doc, rec);
-  doc.setProperties({ title: (esFactura ? 'Fra. ' : 'Ptto. ') + numeroDoc + ' - ' + nombreCliente, author: emisor.nombre, creator: 'Cuentas' });
+  doc.setProperties({ title: (esFactura ? 'Fra. ' : 'Ptto. ') + numeroDoc + ' - ' + nombreCliente, author: emisor.nombre, creator: 'Moviendo Papeles' });
 
   // --- Cabecera de imagen (38 mm) ---
   doc.addImage(rec.cabecera, 'JPEG', 0, 0, 210, 38, undefined, 'FAST');

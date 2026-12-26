@@ -25,7 +25,7 @@
  * control, la app se recarga sola una vez (ver el final de app.js).
  */
 
-const VERSION = 'cuentas-v86';
+const VERSION = 'cuentas-v87';
 
 const ARCHIVOS = [
   './',
