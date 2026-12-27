@@ -14,7 +14,7 @@
       "short_name": "Nueva factura",
       "url": "./?nuevo=factura",
       "icons": [
-        { "src": "atajo-factura.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+        { "src": "atajo-factura-redondo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
       ]
     },
     {
@@ -22,7 +22,7 @@
       "short_name": "Nuevo presupuesto",
       "url": "./?nuevo=presupuesto",
       "icons": [
-        { "src": "atajo-presupuesto.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+        { "src": "atajo-presupuesto-redondo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
       ]
     },
     {
@@ -30,7 +30,7 @@
       "short_name": "Nuevo apunte",
       "url": "./?nuevo=apunte",
       "icons": [
-        { "src": "atajo-apunte.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+        { "src": "atajo-apunte-redondo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
       ]
     }
   ],

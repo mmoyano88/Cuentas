@@ -25,7 +25,7 @@
  * control, la app se recarga sola una vez (ver el final de app.js).
  */
 
-const VERSION = 'cuentas-v90';
+const VERSION = 'cuentas-v91';
 
 const ARCHIVOS = [
   './',
@@ -71,9 +71,9 @@ const ARCHIVOS = [
   './icon-192.png',
   './icon-512.png',
   './icon-512-maskable.png',
-  './atajo-factura.png',
-  './atajo-presupuesto.png',
-  './atajo-apunte.png',
+  './atajo-factura-redondo.png',
+  './atajo-presupuesto-redondo.png',
+  './atajo-apunte-redondo.png',
   // Librerías en el propio repositorio (28/09/2026): Tabler Icons 3.46.0
   // y Chart.js 4.4.1, las mismas versiones que antes venían de jsdelivr.
   './tabler-icons.min.css',
