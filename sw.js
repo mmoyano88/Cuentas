@@ -25,7 +25,7 @@
  * control, la app se recarga sola una vez (ver el final de app.js).
  */
 
-const VERSION = 'cuentas-v88';
+const VERSION = 'cuentas-v89';
 
 const ARCHIVOS = [
   './',
@@ -71,6 +71,9 @@ const ARCHIVOS = [
   './icon-192.png',
   './icon-512.png',
   './icon-512-maskable.png',
+  './atajo-factura.png',
+  './atajo-presupuesto.png',
+  './atajo-apunte.png',
   // Librerías en el propio repositorio (28/09/2026): Tabler Icons 3.46.0
   // y Chart.js 4.4.1, las mismas versiones que antes venían de jsdelivr.
   './tabler-icons.min.css',
@@ -127,8 +130,13 @@ self.addEventListener('fetch', function (evento) {
   // plano. Se sirve al instante lo guardado (si existe) y, sin hacer
   // esperar a la app, se pide igualmente la versión de red para
   // dejarla lista de cara a la próxima apertura.
+  // Al abrir la app, lo que vaya detrás de "?" (accesos directos del
+  // icono) no cambia la página: se usa la misma copia guardada.
+  const esPagina = peticion.mode === 'navigate';
+  const clave = esPagina ? peticion.url.split('?')[0] : peticion;
+
   evento.respondWith(
-    caches.match(peticion).then(function (guardada) {
+    caches.match(clave).then(function (guardada) {
       const actualizacionEnSegundoPlano = fetch(peticion)
         .then(function (respuesta) {
           // Solo se guarda lo que ha venido BIEN. Antes se guardaba
@@ -140,7 +148,7 @@ self.addEventListener('fetch', function (evento) {
           if (respuesta && respuesta.ok) {
             const copia = respuesta.clone();
             caches.open(VERSION).then(function (cache) {
-              cache.put(peticion, copia).catch(function () { /* se ignora */ });
+              cache.put(clave, copia).catch(function () { /* se ignora */ });
             });
           }
           return respuesta;

@@ -1579,6 +1579,38 @@ async function arrancarAplicacion() {
   ejecutarPintadores();
 
   await sincronizar();
+  atenderAccesoDirecto();
+}
+
+// ------------------------------------------------------------
+// ACCESOS DIRECTOS DEL ICONO (manifest.json, "shortcuts")
+// ------------------------------------------------------------
+// Al mantener pulsado el icono, cada acceso abre la app con
+// ?nuevo=factura|presupuesto|apunte. El formulario se abre DESPUÉS de
+// sincronizar, para que el número de documento salga de los datos
+// reales. La petición se atiende una sola vez: al hacerlo se limpia la
+// dirección, así recargar la app no vuelve a abrir el formulario. Si
+// antes hay que entrar con clave y PIN, se conserva hasta entonces.
+function atenderAccesoDirecto() {
+  const nuevo = new URLSearchParams(window.location.search).get('nuevo');
+  if (!nuevo || !haySesion()) return;
+  window.history.replaceState(null, '', window.location.pathname);
+
+  const accesos = {
+    factura: { vista: 'facturas', abrir: function () { abrirFormularioFacturaVenta(null); }, antes: function () { fvArea = 'ventas'; } },
+    presupuesto: { vista: 'presupuestos', abrir: function () { abrirFormularioPresupuesto(null); }, antes: function () { preSubvista = 'relacion'; } },
+    apunte: { vista: 'contabilidad', abrir: function () { abrirFormularioApunte(null); } }
+  };
+  const acceso = accesos[nuevo];
+  if (!acceso) return;
+
+  if (!estado.syncReady) {
+    alert('No hay conexión con Google Sheets, así que no se puede crear nada ahora. Vuelve a intentarlo cuando el indicador ponga "Sincronizado".');
+    return;
+  }
+  if (acceso.antes) acceso.antes();
+  cambiarVista(acceso.vista);
+  acceso.abrir();
 }
 
 window.addEventListener('DOMContentLoaded', function () {
