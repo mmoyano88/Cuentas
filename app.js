@@ -258,7 +258,7 @@ function cargarTodoLocal() {
 // (restos de versiones anteriores). Solo se conservan las claves que la
 // app usa hoy; todo lo demás que empiece por "cuentas_" se elimina.
 function limpiarClavesAntiguas() {
-  const enUso = [LS_CLAVE, LS_TOKEN, LS_PENDIENTES, LS_MARCAS];
+  const enUso = [LS_CLAVE, LS_TOKEN, LS_PENDIENTES, LS_MARCAS, LS_CIFRAS];
   try {
     const todas = [];
     for (let i = 0; i < localStorage.length; i++) todas.push(localStorage.key(i));
@@ -945,6 +945,8 @@ function abrirSelectorContacto(contactos, idActual, opciones) {
 // hoja que se hubiera quedado sin bajar por el fallo de abajo. La caja
 // antigua (v1) la borra sola limpiarClavesAntiguas().
 const LS_MARCAS = 'cuentas_marcas_v2';
+// Cómo empiezan las cifras en este dispositivo: 'visibles' | 'ocultas'.
+const LS_CIFRAS = 'cuentas_cifras_al_abrir';
 
 function leerMarcasLocales() {
   try {
@@ -1129,16 +1131,36 @@ function formatMoney(v) {
 // encima del hombro. Las fichas, los formularios, la calculadora y los
 // PDF enseñan siempre todo: si se abre algo, es para verlo.
 //
-// Al abrir la app: en el móvil empiezan ocultas, en el PC visibles
-// (mismo corte de 900 px que decide qué menú se pinta). Mientras la
-// app siga abierta se respeta lo último elegido; no se guarda en el
-// dispositivo, así que al volver a abrirla empieza otra vez así.
+// Al abrir la app: lo que se haya elegido en este dispositivo en
+// Configuración → Mis datos. Si no se ha elegido nada, en el móvil
+// empiezan ocultas y en el PC visibles (corte de 900 px). El botón del
+// ojo solo cambia la sesión abierta: no toca esa elección.
 //
 // Las pantallas principales pintan sus cifras con dineroVisible() en
 // lugar de formatMoney(). No cambia ningún cálculo ni ningún dato.
 
 const CIFRA_OCULTA = '••••• €';
-let cifrasOcultas = window.matchMedia('(max-width: 899px)').matches;
+let cifrasOcultas = cifrasOcultasAlAbrir();
+
+function cifrasOcultasAlAbrir() {
+  let elegido = null;
+  try { elegido = localStorage.getItem(LS_CIFRAS); } catch (err) { /* sin almacenamiento */ }
+  if (elegido === 'visibles') return false;
+  if (elegido === 'ocultas') return true;
+  return window.matchMedia('(max-width: 899px)').matches;
+}
+
+// Guarda la elección en este dispositivo y la aplica al momento.
+function elegirCifrasAlAbrir(valor) {
+  try {
+    localStorage.setItem(LS_CIFRAS, valor);
+  } catch (err) {
+    alert('No se ha podido guardar este ajuste en el dispositivo.');
+    return;
+  }
+  cifrasOcultas = valor === 'ocultas';
+  pintarBotonOjo();
+}
 
 function dineroVisible(v) {
   return cifrasOcultas ? CIFRA_OCULTA : formatMoney(v);

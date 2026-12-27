@@ -1887,3 +1887,10 @@ select.campo:disabled {
   font-weight: 700;
   color: var(--texto);
 }
+
+/* ---------- AJUSTES DE ESTE DISPOSITIVO (v90) ---------- */
+#conf-dispositivo {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #E2E2DE;
+}

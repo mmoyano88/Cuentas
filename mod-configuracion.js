@@ -136,9 +136,31 @@ function renderMisDatos() {
       campoTexto('fiscal_iban', 'IBAN (para cobros)', cfgTexto('fiscal_iban')) +
     '</div>' +
     '<div class="direccion-preview" id="direccion-preview">' + escaparHtml(construirDireccionPreview()) + '</div>' +
-    piePanelGuardar()
+    piePanelGuardar() +
+    renderAjustesDispositivo()
   );
 }
+
+// Ajustes que se quedan en este dispositivo: no van a Google Sheets ni
+// pasan por "Guardar", así que no piden PIN.
+function renderAjustesDispositivo() {
+  const ocultas = cifrasOcultasAlAbrir();
+  return (
+    '<div id="conf-dispositivo">' +
+      '<div class="campo-grupo">' +
+        '<label for="conf-cifras-abrir">Cifras al abrir (solo en este dispositivo)</label>' +
+        '<select class="campo" id="conf-cifras-abrir">' +
+          '<option value="visibles"' + (ocultas ? '' : ' selected') + '>Visibles</option>' +
+          '<option value="ocultas"' + (ocultas ? ' selected' : '') + '>Ocultas</option>' +
+        '</select>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+document.addEventListener('change', function (evento) {
+  if (evento.target.id === 'conf-cifras-abrir') elegirCifrasAlAbrir(evento.target.value);
+});
 
 function construirDireccionPreview() {
   const calle = cfgTexto('fiscal_calle'), numero = cfgTexto('fiscal_numero');
